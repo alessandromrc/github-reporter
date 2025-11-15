@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Report URL Generator</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/halfmoon@2.0.1/css/halfmoon.min.css" rel="stylesheet" integrity="sha256-SsJizWSIG9JT9Qxbiy8xnYJfjCAkhEQ0hihxRn7jt2M=" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    body {
+      background-color: #1a2332 !important;
+    }
+    .content-wrapper {
+      padding: 1.5rem;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-wrapper {
+      background-color: #1a2332;
+      height: 100vh;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar {
+      background-color: #1a2332 !important;
+      border: none !important;
+    }
+    .form-group {
+      margin-bottom: 0.75rem;
+    }
+    .form-control {
+      background-color: #2d4157 !important;
+      border-color: #3a5166 !important;
+      color: white !important;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+    }
+    .form-control::placeholder {
+      color: #8fa3b8 !important;
+    }
+    .form-control:focus {
+      background-color: #2d4157 !important;
+      border-color: #0366d6 !important;
+      color: white !important;
+    }
+    label {
+      color: #e0e6ed !important;
+      margin-bottom: 0.25rem;
+      display: block;
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+    .btn-primary {
+      background-color: #0366d6 !important;
+      border-color: #0366d6 !important;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+    }
+    .btn-primary:hover {
+      background-color: #0256c2 !important;
+      border-color: #0256c2 !important;
+    }
+    .btn-secondary {
+      background-color: #2d4157 !important;
+      border-color: #3a5166 !important;
+      color: white !important;
+    }
+    .btn-secondary:hover {
+      background-color: #3a5166 !important;
+    }
+    .result-container {
+      margin-top: 1rem;
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .result-container.show {
+      display: flex;
+    }
+    .result-label {
+      font-size: 0.7rem;
+      color: #8fa3b8;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .result-url {
+      word-break: break-all;
+      color: #c5d1de;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+      padding: 0.5rem 0;
+    }
+    .btn-copy {
+      width: 100%;
+      padding: 0.5rem;
+      background-color: #2d4157 !important;
+      border-color: #3a5166 !important;
+      color: white !important;
+      font-size: 0.875rem;
+    }
+    .btn-copy:hover {
+      background-color: #3a5166 !important;
+    }
+    .btn-copy.copied {
+      background-color: #28a745 !important;
+      border-color: #28a745 !important;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: #e0e6ed !important;
+    }
+    p {
+      color: #c5d1de !important;
+    }
+    .row {
+      height: 100%;
+      margin: 0;
+    }
+    .col-lg-12 {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    #reportForm {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <div class="page-wrapper">
+    <div class="content-wrapper">
+      <div class="row">
+        <div class="col-lg-12">
+          <h3 style="color: #e0e6ed; margin-bottom: 1rem; font-size: 1.5rem;">GitHub Report URL Generator</h3>
+          <form id="reportForm">
+                <div class="form-group">
+                  <label for="category">Category</label>
+                  <select id="category" class="form-control" required>
+                    <option value="report-abuse">Report Abuse</option>
+                    <option value="spam">Spam</option>
+                    <option value="harassment">Harassment</option>
+                    <option value="copyright">Copyright</option>
+                    <option value="trademark">Trademark</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="reportType">Report Type</label>
+                  <select id="reportType" class="form-control" required>
+                    <option value="Phishing">Phishing</option>
+                    <option value="Malware">Malware</option>
+                    <option value="Spam">Spam</option>
+                    <option value="Harassment">Harassment</option>
+                    <option value="Copyright Violation">Copyright Violation</option>
+                    <option value="Trademark Violation">Trademark Violation</option>
+                    <option value="Impersonation">Impersonation</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="githubUrl">GitHub URL</label>
+                  <input 
+                    type="text" 
+                    id="githubUrl" 
+                    class="form-control"
+                    placeholder="github.com/username/repo/issues/123"
+                    required
+                  />
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Generate Report URL</button>
+              </form>
+              
+              <div id="resultContainer" class="result-container">
+                <div class="result-label">Generated URL</div>
+                <div id="resultUrl" class="result-url"></div>
+                <button id="copyBtn" class="btn btn-copy btn-block">Copy URL</button>
+                
+                <div class="result-label" style="margin-top: 1rem;">Report Template</div>
+                <textarea id="reportTemplate" class="form-control" rows="6" readonly style="background-color: #243447; border: 1px solid #3a5166; color: #c5d1de; font-family: monospace; font-size: 0.85rem; resize: vertical;"></textarea>
+                <button id="copyTemplateBtn" class="btn btn-copy btn-block" style="margin-top: 1rem;">Copy Template</button>
+              </div>
+              <div id="emptyState" style="text-align: center; padding: 2rem; color: #8fa3b8; display: none;">
+                <p>Fill out the form above and click "Generate Report URL" to create a report link.</p>
+              </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <script>
+    const form = document.getElementById('reportForm');
+    const resultContainer = document.getElementById('resultContainer');
+    const resultUrl = document.getElementById('resultUrl');
+    const copyBtn = document.getElementById('copyBtn');
+    const emptyState = document.getElementById('emptyState');
+    const reportTemplate = document.getElementById('reportTemplate');
+    const copyTemplateBtn = document.getElementById('copyTemplateBtn');
+    
+    function generateReportTemplate(category, reportType, githubUrl) {
+      const template = `Subject: Report ${reportType} - ${githubUrl}
+
+Hello GitHub Support,
+
+I would like to report the following content for ${reportType.toLowerCase()}:
+
+URL: ${githubUrl}
+Category: ${category}
+Report Type: ${reportType}
+
+Description:
+[Please provide a detailed description of the issue here]
+
+Additional Information:
+[Add any additional context, evidence, or information that may be relevant]
+
+Thank you for your attention to this matter.
+
+Best regards`;
+      
+      return template;
+    }
+    
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const category = document.getElementById('category').value;
+      const reportType = document.getElementById('reportType').value;
+      let githubUrl = document.getElementById('githubUrl').value.trim();
+      
+      // Normalize URL: add https:// if no schema is present
+      if (!githubUrl.match(/^https?:\/\//i)) {
+        githubUrl = 'https://' + githubUrl;
+      }
+      
+      const normalizedUrl = githubUrl;
+      const encodedCategory = encodeURIComponent(category);
+      const encodedReportType = encodeURIComponent(reportType);
+      const encodedGithubUrl = encodeURIComponent(normalizedUrl);
+      
+      const reportUrl = `https://support.github.com/contact/report-abuse?category=${encodedCategory}&report_type=${encodedReportType}&report=${encodedGithubUrl}`;
+      
+      resultUrl.textContent = reportUrl;
+      reportTemplate.value = generateReportTemplate(category, reportType, normalizedUrl);
+      resultContainer.classList.add('show');
+      emptyState.style.display = 'none';
+      
+      // Reset copy buttons
+      copyBtn.textContent = 'Copy URL';
+      copyBtn.classList.remove('copied');
+      copyTemplateBtn.textContent = 'Copy Template';
+      copyTemplateBtn.classList.remove('copied');
+    });
+    
+    copyBtn.addEventListener('click', () => {
+      const url = resultUrl.textContent;
+      navigator.clipboard.writeText(url).then(() => {
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy URL';
+          copyBtn.classList.remove('copied');
+        }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy:', err);
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = url;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = 'Copy URL';
+          copyBtn.classList.remove('copied');
+        }, 2000);
+      });
+    });
+    
+    copyTemplateBtn.addEventListener('click', () => {
+      const template = reportTemplate.value;
+      navigator.clipboard.writeText(template).then(() => {
+        copyTemplateBtn.textContent = 'Copied!';
+        copyTemplateBtn.classList.add('copied');
+        setTimeout(() => {
+          copyTemplateBtn.textContent = 'Copy Template';
+          copyTemplateBtn.classList.remove('copied');
+        }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy:', err);
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = template;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        copyTemplateBtn.textContent = 'Copied!';
+        copyTemplateBtn.classList.add('copied');
+        setTimeout(() => {
+          copyTemplateBtn.textContent = 'Copy Template';
+          copyTemplateBtn.classList.remove('copied');
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
